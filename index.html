@@ -70,13 +70,23 @@ footer {
 
 <header>
   <h1>Ronel Ahounou</h1>
-  <p>Agronomist | Agricultural Data Analyst</p>
-  <p>MSc Agricultural & Food Data Management – UniLaSalle, France</p>
+  <p data-fr="Ingénieur agronome | Analyste de données agricoles"
+   data-en="Agronomist | Agricultural Data Analyst">
+   Agronomist | Agricultural Data Analyst
+</p>
+  <p data-fr="MSc Agricultural & Food Data Management – UniLaSalle, France"
+   data-en="MSc Agricultural & Food Data Management – UniLaSalle, France">
+   MSc Agricultural & Food Data Management – UniLaSalle, France
+</p>
+  <div class="language-switch">
+  <button type="button" data-lang="fr">FR</button>
+  <button type="button" data-lang="en" class="active">EN</button>
+</div>
   <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <a href="#about" data-fr="À propos" data-en="About">About</a>
+    <a href="#skills" data-fr="Compétences" data-en="Skills">Skills</a>
+    <a href="#projects" data-fr="Projets" data-en="Projects">Projects</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
   </nav>
 </header>
 
@@ -171,5 +181,38 @@ footer {
   © 2026 Ronel Ahounou – Professional Portfolio
 </footer>
 
+<script>
+
+// Sélectionner les boutons de langue
+const languageButtons = document.querySelectorAll(".language-switch button");
+
+// Sélectionner les éléments à traduire
+const translatableElements = document.querySelectorAll("[data-fr][data-en]");
+
+// Fonction pour changer la langue
+function setLanguage(language) {
+
+  translatableElements.forEach((element) => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
+
+  languageButtons.forEach((button) => {
+    button.classList.toggle("active", button.dataset.lang === language);
+  });
+
+  document.documentElement.lang = language;
+}
+
+// Détecter le clic sur les boutons
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.lang);
+  });
+});
+
+// Langue affichée au démarrage
+setLanguage("en");
+
+</script>
 </body>
 </html>
